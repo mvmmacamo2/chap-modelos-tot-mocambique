@@ -1,0 +1,4 @@
+# Os scripts correm em Linux (WSL ou contentores): manter fins de linha LF mesmo no Windows
+* text=auto eol=lf
+*.nc binary
+*.png binary

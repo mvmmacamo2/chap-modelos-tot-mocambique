@@ -19,6 +19,9 @@ Documentação oficial: <https://chap.dhis2.org/chap-modeling-platform/external_
 | [`modelo_template_r/`](modelo_template_r/README.md) | **Ponto de partida para os modelos do INS.** Modelo em R (binomial negativa com chuva, temperatura, sazonalidade e população), pronto para o CHAP |
 | [`modelo_chronos/`](modelo_chronos/README.md) | Exemplo em Python com um modelo pré-treinado do Hugging Face (Chronos-2 / Chronos-Bolt). Serve como referência de comparação |
 | [`INSTALAR_CHAP_LOCAL.md`](INSTALAR_CHAP_LOCAL.md) | Passo a passo para pôr um CHAP a correr num computador e instalar lá um modelo |
+| [`WINDOWS.md`](WINDOWS.md) | **Como correr tudo no Windows** (WSL2 + Docker Desktop) |
+| `scripts/testar.sh` | Testa os modelos como serviços (Docker) com `chap eval` e mostra uma tabela de comparação. Não precisa de servidor CHAP nem de R |
+| `scripts/instalar_no_chap.sh` | Instala um modelo num CHAP local já a correr: constrói, regista, cria o template e as configurações |
 | `teste_local/` | Dados de exemplo (`dados.csv`: Laos, 3 locais, 2010–2012, do chap-core) e resultados das avaliações (`*.nc`, `*.html`, `metricas*.csv`) |
 
 ## O contrato em resumo
@@ -33,6 +36,16 @@ predict <ficheiro_modelo> <historic_data.csv> <future_data.csv> <out_file.csv>
 - **Entrada:** CSV com `time_period` (`2024-03` para meses, `2024-W12` para semanas), `location`, `disease_cases` e as covariáveis declaradas em `required_covariates` (por exemplo `rainfall`, `mean_temperature`, `population`).
 - **Saída do `predict`:** `time_period`, `location`, `sample_0` … `sample_99`. São 100 amostras por local e período, que o CHAP usa para calcular os intervalos de incerteza.
 - **`MLproject`:** nome, versão, metadados (`meta_data`), covariáveis, tipo de período (`month` / `week` / `any`), horizonte (`min/max_prediction_periods`), opções do utilizador (`user_options`), ambiente (`renv_env` para R, `uv_env` para Python) e os comandos.
+
+## Começar depressa
+
+No Linux, ou no Windows dentro do WSL2 (ver [`WINDOWS.md`](WINDOWS.md)):
+
+```bash
+./scripts/testar.sh tudo                    # testar os 4 modelos/variantes
+./scripts/instalar_no_chap.sh template      # depois de arrancar o CHAP (passo 1 do guia)
+./scripts/instalar_no_chap.sh chronos
+```
 
 ## Percurso sugerido para a sessão prática
 
@@ -62,6 +75,8 @@ predict <ficheiro_modelo> <historic_data.csv> <future_data.csv> <out_file.csv>
 | `chap eval` local | ✅ | ✅ | ⏳ por fazer |
 | Serviço chapkit (Docker) + `chap eval` | ✅ | ✅ | ⏳ por fazer |
 | Registo num CHAP local + avaliação pela API | ✅ | ✅ | ⏳ por fazer |
+| `scripts/testar.sh` | ✅ | ⏳ por fazer | ⏳ por fazer |
+| `scripts/instalar_no_chap.sh` | ⏳ por fazer (os comandos foram testados um a um) | ⏳ | ⏳ |
 | Modeling App (interface do DHIS2) | ❌ não testado: não havia instância DHIS2 | ❌ | ❌ |
 
 Métricas obtidas no conjunto de exemplo: ver o [README do Chronos](modelo_chronos/README.md#resultados-até-agora-laos-3-locais-3-partições--3-meses).

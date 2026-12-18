@@ -32,7 +32,11 @@ Há dois exemplos prontos: `config_bolt.yml` e `config_chronos2_sem_clima.yml`.
 | `compose.yml`, `compose.chap.yml` | Arrancar sozinho (porta 9091) ou ligado ao CHAP local |
 | `config_*.yml` | Exemplos de opções para o `chap eval` |
 
-## Testar localmente (precisa de uv e chap-core, não de Docker)
+## Testar
+
+A forma mais simples, com Docker: `./scripts/testar.sh chronos` (na raiz do repositório). Avalia as três variantes.
+
+### Sem Docker (precisa de uv e chap-core)
 
 A partir da pasta `teste_local/`:
 

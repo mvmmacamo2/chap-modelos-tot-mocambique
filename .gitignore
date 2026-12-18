@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 *.rds
 .env
+teste_local/resultados/

@@ -35,6 +35,8 @@ A resposta deve ser `{"status":"success","message":"healthy"}`.
 
 ## 2. Construir o modelo e ligá-lo ao CHAP
 
+> Os passos 2 e 3 estão automatizados em `scripts/instalar_no_chap.sh template` (ou `chronos`). Abaixo estão os comandos um a um.
+
 O modelo precisa de `renv_env` (R) ou `uv_env` (Python) no `MLproject`: o chapkit **não suporta `docker_env`**.
 Também precisa de `Dockerfile`, `compose.yml` e `compose.chap.yml` (ver `modelo_template_r/`).
 
