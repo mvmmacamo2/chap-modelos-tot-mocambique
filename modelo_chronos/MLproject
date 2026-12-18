@@ -1,0 +1,49 @@
+name: modelo_chronos
+version: 2.0.0
+
+meta_data:
+  display_name: "Chronos (IA pré-treinada, Hugging Face)"
+  description: "Modelos de séries temporais pré-treinados da Amazon (Hugging Face), em modo zero-shot. Por omissão usa o Chronos-2 com chuva e temperatura como covariáveis; também pode usar o Chronos-Bolt (só histórico de casos)."
+  author: "Saudigitus (embrulho CHAP); Amazon (modelos Chronos)"
+  organization: "Saudigitus"
+  author_assessed_status: orange
+  citation_info: "Ansari et al. (2024), Chronos: Learning the Language of Time Series; Ansari et al. (2025), Chronos-2. https://github.com/amazon-science/chronos-forecasting"
+
+required_covariates:
+  - rainfall
+  - mean_temperature
+
+supported_period_type: any
+min_prediction_periods: 1
+max_prediction_periods: 12
+
+# Opções que aparecem ao criar uma configuração do modelo (chegam ao main.py no config.yml)
+user_options:
+  modelo_hf:
+    title: "Modelo Hugging Face"
+    type: string
+    enum: ["amazon/chronos-2", "amazon/chronos-bolt-small"]
+    default: "amazon/chronos-2"
+    description: "Modelo pré-treinado a usar"
+  usar_covariaveis:
+    title: "Usar chuva e temperatura"
+    type: boolean
+    default: true
+    description: "Só tem efeito no Chronos-2"
+
+uv_env: pyproject.toml
+
+entry_points:
+  train:
+    parameters:
+      train_data: path
+      model: str
+      model_config: path
+    command: "python main.py train {train_data} {model} {model_config}"
+  predict:
+    parameters:
+      model: str
+      historic_data: path
+      future_data: path
+      out_file: path
+    command: "python main.py predict {model} {historic_data} {future_data} {out_file}"

@@ -1,0 +1,38 @@
+name: modelo_template_r
+
+# Metadados lidos pelo CHAP e mostrados na Modeling App
+meta_data:
+  display_name: "Template R (binomial negativa)"
+  description: "Modelo de exemplo: casos ~ local + sazonalidade + chuva + temperatura, com offset de população."
+  author: "Saudigitus"
+  organization: "Saudigitus"
+  author_assessed_status: red   # gray/red/orange/yellow/green: maturidade declarada
+
+# Covariáveis que o conjunto de dados tem de ter (o CHAP valida antes de correr)
+required_covariates:
+  - rainfall
+  - mean_temperature
+  - population
+
+supported_period_type: any      # month, week ou any
+min_prediction_periods: 1
+max_prediction_periods: 6
+
+# Ambiente R: renv (é o que o chapkit suporta; docker_env não é suportado pelo chapkit).
+# O renv.lock só regista o renv: o modelo usa apenas R base + MASS (pacote recomendado,
+# já incluído na imagem chapkit-r-cli). Pacotes extra do INS: renv::install("pkg") + renv::snapshot().
+renv_env: renv.lock
+
+entry_points:
+  train:
+    parameters:
+      train_data: path
+      model: str
+    command: "Rscript main.R train {train_data} {model}"
+  predict:
+    parameters:
+      model: str
+      historic_data: path
+      future_data: path
+      out_file: path
+    command: "Rscript main.R predict {model} {historic_data} {future_data} {out_file}"

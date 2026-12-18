@@ -1,0 +1,3 @@
+user_option_values:
+  modelo_hf: amazon/chronos-bolt-small
+  usar_covariaveis: false

@@ -1,0 +1,20 @@
+# Constrói a imagem do modelo e arranca-a como serviço chapkit.
+#
+#   Só o modelo (teste isolado, em http://localhost:9091):
+#     docker compose up --build
+#
+#   Ao lado de um CHAP local (projecto compose "chap"), com registo automático:
+#     docker compose -f compose.yml -f compose.chap.yml up --build -d
+services:
+  modelo_chronos:
+    build:
+      context: .
+      args:
+        # O CHAP só aceita o modelo se a imagem reportar uma revisão do código.
+        # Usa-se um hash dos ficheiros do modelo:
+        #   export GIT_REVISION=$(cat MLproject main.py pyproject.toml | sha1sum | cut -c1-12)
+        GIT_REVISION: ${GIT_REVISION:-}
+    image: modelo_chronos:local
+    ports:
+      - "127.0.0.1:9091:8000"
+    restart: unless-stopped

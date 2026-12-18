@@ -1,0 +1,21 @@
+[project]
+name = "modelo_chronos"
+version = "2.0.0"
+description = "Modelo CHAP baseado nos modelos Chronos-2 e Chronos-Bolt (Hugging Face)"
+requires-python = ">=3.10"
+dependencies = [
+    "chronos-forecasting>=3.0",
+    "pandas",
+    "numpy",
+    "pyyaml",
+    "torch",
+]
+
+# PyTorch só para CPU (evita descarregar vários GB de bibliotecas CUDA)
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
